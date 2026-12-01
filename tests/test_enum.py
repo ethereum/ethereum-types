@@ -249,6 +249,15 @@ def test_enum_repr() -> None:
     assert repr(_MyEnum.A) == "<_MyEnum.A: Uint(1)>"
 
 
+def test_enum_plain_int_member() -> None:
+    class _MyEnum(UintEnum):
+        A = 1
+
+    assert repr(_MyEnum.A) == "<_MyEnum.A: Uint(1)>"
+    assert _MyEnum(Uint(1)) is _MyEnum.A
+    assert type(_MyEnum.A._value_) is Uint
+
+
 def test_flag_repr() -> None:
     class _MyFlag(UintFlag):
         A = Uint(1)
